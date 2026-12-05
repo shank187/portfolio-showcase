@@ -1,0 +1,732 @@
+{
+  "$comment": "Single source for the editable site content: the API validates with it (api/lib/content.js) and the MCP tools read the same shape. Field types: id, text, paragraph, url, image, audio, number, boolean, ref, lines, links. Add a field here and it is validated and saved.",
+  "version": 1,
+  "collections": {
+    "musicCategories": {
+      "label": "Music categories",
+      "item": "category",
+      "max": 40,
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "name": {
+          "type": "text",
+          "label": "Name",
+          "max": 40,
+          "required": true
+        }
+      }
+    },
+    "tracks": {
+      "label": "Songs",
+      "item": "song",
+      "max": 200,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "max": 80,
+          "required": true
+        },
+        "category": {
+          "type": "ref",
+          "label": "Category",
+          "to": "musicCategories"
+        },
+        "src": {
+          "type": "audio",
+          "label": "Audio file (mp3)",
+          "help": "Upload, or a site path like /music/song.mp3"
+        },
+        "cover": {
+          "type": "image",
+          "label": "Cover (square)",
+          "help": "Optional. 600 × 600 px."
+        },
+        "hue": {
+          "type": "number",
+          "label": "Cover colour (0–360)",
+          "min": 0,
+          "max": 360,
+          "default": 30
+        },
+        "duration": {
+          "type": "number",
+          "label": "Length (seconds)",
+          "min": 0,
+          "max": 7200,
+          "default": 180
+        },
+        "made": {
+          "type": "text",
+          "label": "How it was made",
+          "max": 60
+        },
+        "note": {
+          "type": "paragraph",
+          "label": "Note (shown with the song)",
+          "max": 280
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden"
+        }
+      }
+    },
+    "playlists": {
+      "label": "Spotify playlists",
+      "item": "playlist",
+      "max": 20,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "max": 80,
+          "required": true
+        },
+        "url": {
+          "type": "url",
+          "label": "Spotify link",
+          "required": true,
+          "help": "Share → Copy link to playlist (open.spotify.com/playlist/…)"
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden"
+        }
+      }
+    },
+    "photoCategories": {
+      "label": "Photo categories",
+      "item": "category",
+      "max": 40,
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "name": {
+          "type": "text",
+          "label": "Name",
+          "max": 40,
+          "required": true
+        }
+      }
+    },
+    "photos": {
+      "label": "Photos",
+      "item": "photo",
+      "max": 300,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "max": 80,
+          "required": true
+        },
+        "category": {
+          "type": "ref",
+          "label": "Category",
+          "to": "photoCategories"
+        },
+        "src": {
+          "type": "image",
+          "label": "Photo",
+          "help": "Upload, or a built-in file name from assets/media (e.g. I022.jpg)"
+        },
+        "alt": {
+          "type": "text",
+          "label": "Alt text (what the photo shows)",
+          "max": 200,
+          "required": true
+        },
+        "place": {
+          "type": "text",
+          "label": "Place",
+          "max": 80
+        },
+        "taken": {
+          "type": "text",
+          "label": "Date taken",
+          "max": 40
+        },
+        "camera": {
+          "type": "text",
+          "label": "Camera / lens",
+          "max": 80
+        },
+        "story": {
+          "type": "paragraph",
+          "label": "Story",
+          "max": 600
+        },
+        "featured": {
+          "type": "boolean",
+          "label": "Featured (larger on the wall)"
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden"
+        }
+      }
+    },
+    "projects": {
+      "label": "Projects",
+      "item": "project",
+      "max": 60,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "max": 80,
+          "required": true
+        },
+        "status": {
+          "type": "text",
+          "label": "Status line",
+          "max": 60
+        },
+        "oneLine": {
+          "type": "text",
+          "label": "One line (home page, room)",
+          "max": 180
+        },
+        "outcome": {
+          "type": "paragraph",
+          "label": "What it does / the result",
+          "max": 400
+        },
+        "stack": {
+          "type": "text",
+          "label": "Stack",
+          "max": 160
+        },
+        "image": {
+          "type": "image",
+          "label": "Screenshot (optional)"
+        },
+        "links": {
+          "type": "links",
+          "label": "Links",
+          "max": 6
+        },
+        "proof": {
+          "type": "boolean",
+          "label": "Shipped (gold marker)"
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden"
+        }
+      }
+    },
+    "chapters": {
+      "label": "Notebook chapters",
+      "item": "chapter",
+      "max": 60,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "max": 80,
+          "required": true
+        },
+        "note": {
+          "type": "text",
+          "label": "Margin note",
+          "max": 80
+        },
+        "lines": {
+          "type": "lines",
+          "label": "Lines (one per line)",
+          "max": 30,
+          "lineMax": 400
+        },
+        "draft": {
+          "type": "boolean",
+          "label": "Draft (hidden on the live site)"
+        }
+      }
+    },
+    "episodes": {
+      "label": "Video episodes",
+      "item": "episode",
+      "max": 200,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "number": {
+          "type": "number",
+          "label": "Episode number",
+          "min": 1,
+          "max": 999,
+          "default": 1
+        },
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "max": 80,
+          "required": true
+        },
+        "topic": {
+          "type": "text",
+          "label": "Topic",
+          "max": 60
+        },
+        "summary": {
+          "type": "paragraph",
+          "label": "Summary",
+          "max": 500
+        },
+        "videoUrl": {
+          "type": "url",
+          "label": "Video link"
+        },
+        "poster": {
+          "type": "image",
+          "label": "Poster (optional)"
+        },
+        "released": {
+          "type": "text",
+          "label": "Release date",
+          "max": 40
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden"
+        }
+      }
+    },
+    "laptopApps": {
+      "label": "Laptop apps",
+      "item": "app",
+      "max": 24,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "title": {
+          "type": "text",
+          "label": "Name",
+          "max": 30,
+          "required": true
+        },
+        "icon": {
+          "type": "text",
+          "label": "Icon (one emoji or 1–2 letters)",
+          "max": 4
+        },
+        "url": {
+          "type": "url",
+          "label": "Opens (site path or https link)",
+          "required": true
+        },
+        "description": {
+          "type": "text",
+          "label": "Description",
+          "max": 120
+        },
+        "embed": {
+          "type": "boolean",
+          "label": "Open inside the laptop window (only for pages that allow it)"
+        },
+        "dock": {
+          "type": "boolean",
+          "label": "Show in the dock"
+        }
+      }
+    },
+    "intro": {
+      "label": "About intro",
+      "item": "paragraph",
+      "max": 6,
+      "title": "text",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "text": {
+          "type": "paragraph",
+          "label": "Paragraph",
+          "max": 800,
+          "required": true
+        }
+      }
+    },
+    "cvFiles": {
+      "label": "CV files",
+      "item": "CV",
+      "max": 4,
+      "title": "label",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "label": {
+          "type": "text",
+          "label": "Button text",
+          "max": 40,
+          "required": true
+        },
+        "file": {
+          "type": "document",
+          "label": "PDF (upload, or a site path like /cv/x.pdf)",
+          "required": true
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden"
+        }
+      }
+    },
+    "skills": {
+      "label": "Skills",
+      "item": "skill row",
+      "max": 20,
+      "title": "label",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "label": {
+          "type": "text",
+          "label": "Group (e.g. Backend)",
+          "max": 40,
+          "required": true
+        },
+        "items": {
+          "type": "text",
+          "label": "Tools, comma separated",
+          "max": 240,
+          "required": true
+        }
+      }
+    },
+    "practices": {
+      "label": "How I build",
+      "item": "practice",
+      "max": 20,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "title": {
+          "type": "text",
+          "label": "Practice",
+          "max": 80,
+          "required": true
+        },
+        "detail": {
+          "type": "paragraph",
+          "label": "Proof / detail",
+          "max": 400
+        }
+      }
+    },
+    "timeline": {
+      "label": "Timeline",
+      "item": "entry",
+      "max": 30,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "when": {
+          "type": "text",
+          "label": "When (e.g. 2024 – now)",
+          "max": 30,
+          "required": true
+        },
+        "title": {
+          "type": "text",
+          "label": "What / where",
+          "max": 100,
+          "required": true
+        },
+        "detail": {
+          "type": "paragraph",
+          "label": "Detail",
+          "max": 500
+        }
+      }
+    },
+    "passions": {
+      "label": "Away from the keyboard",
+      "item": "passion",
+      "max": 12,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "max": 40,
+          "required": true
+        },
+        "detail": {
+          "type": "text",
+          "label": "One line",
+          "max": 200
+        },
+        "href": {
+          "type": "url",
+          "label": "Link (optional)"
+        }
+      }
+    },
+    "movies": {
+      "label": "Movies",
+      "item": "movie",
+      "max": 60,
+      "title": "title",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID"
+        },
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "max": 80,
+          "required": true
+        },
+        "year": {
+          "type": "number",
+          "label": "Year",
+          "min": 1900,
+          "max": 2100
+        },
+        "genre": {
+          "type": "text",
+          "label": "Genre",
+          "max": 40
+        },
+        "director": {
+          "type": "text",
+          "label": "Director",
+          "max": 60
+        },
+        "poster": {
+          "type": "image",
+          "label": "Official poster (portrait 2:3)",
+          "help": "Upload the official poster, about 780 × 1170 px (TMDB or the studio's press kit)."
+        },
+        "still": {
+          "type": "image",
+          "label": "Film still (wide 16:9, optional)",
+          "help": "A scene from the film, about 1280 × 720 px. Shown behind the card on hover."
+        },
+        "takeaway": {
+          "type": "paragraph",
+          "label": "What I got from it",
+          "max": 400,
+          "help": "One or two short sentences, in your words."
+        },
+        "url": {
+          "type": "url",
+          "label": "Link (optional)"
+        },
+        "placeholder": {
+          "type": "boolean",
+          "label": "Still to write (shows \"note coming\")"
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden"
+        }
+      }
+    },
+    "copy": {
+      "label": "Page text",
+      "item": "text block",
+      "max": 80,
+      "title": "label",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID (where it shows; keep it)"
+        },
+        "label": {
+          "type": "text",
+          "label": "Where",
+          "max": 80
+        },
+        "text": {
+          "type": "paragraph",
+          "label": "Text",
+          "max": 1200,
+          "required": true
+        }
+      }
+    },
+    "contacts": {
+      "label": "Contact details",
+      "item": "contact",
+      "max": 8,
+      "title": "label",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID (email, phone, whatsapp)"
+        },
+        "label": {
+          "type": "text",
+          "label": "Label",
+          "max": 30,
+          "required": true
+        },
+        "display": {
+          "type": "text",
+          "label": "Shown as",
+          "max": 80,
+          "required": true
+        },
+        "href": {
+          "type": "url",
+          "label": "Link (mailto:, tel: or https://)",
+          "required": true
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden"
+        }
+      }
+    },
+    "socials": {
+      "label": "Social links",
+      "item": "social link",
+      "max": 12,
+      "title": "label",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "ID (linkedin, github, youtube, instagram, tiktok…)"
+        },
+        "label": {
+          "type": "text",
+          "label": "Name",
+          "max": 30,
+          "required": true
+        },
+        "handle": {
+          "type": "text",
+          "label": "Handle",
+          "max": 60
+        },
+        "href": {
+          "type": "url",
+          "label": "Link",
+          "required": true
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden"
+        }
+      }
+    },
+    "portraits": {
+      "label": "Portraits",
+      "item": "portrait",
+      "max": 8,
+      "title": "label",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "Slot (home, about, contact): keep it"
+        },
+        "label": {
+          "type": "text",
+          "label": "Where",
+          "max": 60,
+          "required": true
+        },
+        "src": {
+          "type": "image",
+          "label": "Professional photo (upload; portrait crop, at least 800 px tall)"
+        },
+        "alt": {
+          "type": "text",
+          "label": "Describe the photo (for screen readers)",
+          "max": 160
+        }
+      }
+    },
+    "roomObjects": {
+      "label": "Room objects",
+      "item": "room object",
+      "max": 40,
+      "title": "label",
+      "fields": {
+        "id": {
+          "type": "id",
+          "label": "Object ID",
+          "help": "Matches an object in the 3D room (src/room/objects.ts). Unknown IDs are ignored."
+        },
+        "label": {
+          "type": "text",
+          "label": "Card title",
+          "max": 60,
+          "required": true
+        },
+        "story": {
+          "type": "paragraph",
+          "label": "Card text",
+          "max": 300,
+          "help": "One or two short lines under the title."
+        },
+        "action": {
+          "type": "text",
+          "label": "Page button label",
+          "max": 40,
+          "help": "Empty = \"Open the full page\"."
+        },
+        "hidden": {
+          "type": "boolean",
+          "label": "Hidden in the room (no hotspot, no card, left out of the tour)"
+        }
+      }
+    }
+  }
+}

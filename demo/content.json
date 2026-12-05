@@ -1,0 +1,17 @@
+{
+  "intro": [{ "id": "intro-1", "text": "Placeholder paragraph about the site owner." }],
+  "skills": [{ "id": "backend", "label": "Backend", "items": "Node.js, SQLite" }],
+  "timeline": [{ "id": "started", "when": "2026", "title": "Placeholder milestone" }],
+  "projects": [
+    {
+      "id": "example-project",
+      "title": "Example project",
+      "status": "In progress",
+      "oneLine": "Placeholder project for the demo.",
+      "stack": "Node.js",
+      "links": [{ "label": "Repository", "href": "https://example.com/repo" }]
+    },
+    { "id": "draft-project", "title": "Hidden project", "hidden": true }
+  ],
+  "socials": [{ "id": "github", "label": "GitHub", "href": "https://example.com/github" }]
+}

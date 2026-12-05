@@ -1,0 +1,24 @@
+{
+  "name": "portfolio-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "npm ci && npm ci --prefix api",
+    "start": "node demo/start.js",
+    "test": "node api/test/smoke.js && node api/test/sqlite.js && node tools/qa/test.mjs && node tools/skyline/test.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "three": "^0.187.0"
+  }
+}
